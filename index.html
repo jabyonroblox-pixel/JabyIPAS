@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Body Explorer</title>
+  <style>
+    :root {
+      --navy: #203a49;
+      --blue: #3f7189;
+      --green: #6da69b;
+      --cream: #f4f7f8;
+      --line: #dde6e9;
+      --text: #31444f;
+      --muted: #6b7d86;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #203a49, #345a6d);
+      color: #fff;
+      padding: 34px 20px 38px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.2;
+      letter-spacing: 0.2px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #dce9ef;
+      font-size: 15px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    nav a {
+      padding: 7px 11px;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      background: var(--navy);
+      color: #fff;
+      outline: none;
+    }
+
+    main {
+      width: min(980px, calc(100% - 32px));
+      margin: 28px auto 40px;
+    }
+
+    section {
+      margin: 18px 0;
+      padding: clamp(18px, 3vw, 28px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(38, 63, 80, 0.05);
+      scroll-margin-top: 70px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: clamp(21px, 3vw, 26px);
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-image,
+    .feature-image,
+    .illustration {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+      background: #eef3f5;
+      border-radius: 10px;
+    }
+
+    .hero-image {
+      max-height: 390px;
+      margin-bottom: 16px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-four {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .content-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 16px;
+      background: #fbfcfc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .content-card p {
+      margin-top: 4px;
+    }
+
+    .feature-image {
+      height: 220px;
+      margin-bottom: 12px;
+    }
+
+    .central-image {
+      height: 280px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .peripheral-image {
+      width: min(100%, 360px);
+      height: 280px;
+      margin: 0 auto 12px;
+      padding: 10px;
+    }
+
+    .illustration {
+      min-height: 150px;
+      margin: 12px 0;
+      padding: 28px 18px;
+      color: var(--blue);
+      font-size: 46px;
+      text-align: center;
+      border: 1px dashed #b4c5cc;
+    }
+
+    footer {
+      padding: 22px 16px 30px;
+      color: #7d8d95;
+      font-size: 12px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    #kuis {
+      border-top: 4px solid var(--green);
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-progress {
+      flex: 0 0 auto;
+      min-width: 94px;
+      padding: 7px 12px;
+      color: var(--navy);
+      background: #eef5f4;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .quiz-question {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: clamp(18px, 3vw, 21px);
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-option,
+    .quiz-button {
+      min-height: 48px;
+      border: 1px solid #cbd9de;
+      border-radius: 9px;
+      background: #fbfcfc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .quiz-option {
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .quiz-option:hover:not(:disabled),
+    .quiz-option:focus-visible {
+      border-color: var(--green);
+      background: #eef5f4;
+      outline: none;
+    }
+
+    .quiz-option.correct {
+      border-color: #5a9b76;
+      background: #e7f4ec;
+      color: #2f704c;
+    }
+
+    .quiz-option.wrong {
+      border-color: #bd6b6b;
+      background: #f8eaea;
+      color: #934343;
+    }
+
+    .quiz-feedback {
+      min-height: 24px;
+      margin: 12px 0 8px;
+      font-weight: bold;
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .quiz-button {
+      min-height: 42px;
+      padding: 8px 18px;
+      border: 0;
+      background: var(--navy);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .quiz-button:hover,
+    .quiz-button:focus-visible {
+      background: #31566a;
+      outline: none;
+    }
+
+    .quiz-result {
+      text-align: center;
+    }
+
+    .quiz-score {
+      margin: 8px 0;
+      color: var(--navy);
+      font-size: clamp(34px, 8vw, 52px);
+      line-height: 1;
+    }
+
+    .quiz-result .quiz-actions {
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 28px 16px 32px;
+      }
+
+      nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+      }
+
+      nav a {
+        flex: 0 0 auto;
+      }
+
+      main {
+        width: min(100% - 20px, 980px);
+        margin-top: 16px;
+      }
+
+      section {
+        margin: 12px 0;
+        border-radius: 10px;
+      }
+
+      .grid-two,
+      .grid-four {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        max-height: 300px;
+      }
+
+      .feature-image,
+      .central-image,
+      .peripheral-image {
+        height: 240px;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-header {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Human Body Explorer</h1>
+    <p>Mengenal sistem saraf dan sistem gerak manusia</p>
+  </header>
+
+  <nav aria-label="Navigasi materi">
+    <a href="#saraf">Sistem Saraf</a>
+    <a href="#gerak">Sistem Gerak</a>
+    <a href="#sadar">Gerak Sadar</a>
+    <a href="#refleks">Gerak Refleks</a>
+    <a href="#kuis">Kuis</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Selamat Datang</h2>
+      <img class="hero-image" src="anatomi.png" alt="Ilustrasi tubuh manusia">
+      <p>Tubuh manusia memiliki berbagai sistem yang bekerja sama. Pada halaman ini, kita akan mengenal sistem saraf dan sistem gerak serta hubungannya dalam aktivitas sehari-hari.</p>
+    </section>
+
+    <section id="saraf">
+      <h2>1. Sistem Saraf</h2>
+      <div class="grid-two">
+        <article class="content-card">
+          <img class="feature-image central-image" src="otaksumsum.jpg" alt="Otak dan sumsum tulang belakang">
+          <h3>Sistem saraf pusat</h3>
+          <p>Otak dan sumsum tulang belakang mengolah informasi serta mengatur respons tubuh.</p>
+        </article>
+
+        <article class="content-card">
+          <img class="feature-image peripheral-image" src="saraftepi.png" alt="Jaringan sistem saraf tepi">
+          <h3>Sistem saraf tepi</h3>
+          <p>Saraf tepi menghubungkan sistem saraf pusat dengan seluruh bagian tubuh.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gerak">
+      <h2>2. Sistem Gerak</h2>
+      <div class="grid-four">
+        <article class="content-card">
+          <img class="feature-image peripheral-image" src="tulang.png" alt="Ilustrasi tulang">
+          <h3>Tulang</h3>
+          <p>Menopang tubuh, melindungi organ, dan menjadi tempat melekatnya otot.</p>
+        </article>
+
+        <article class="content-card">
+          <img class="feature-image peripheral-image" src="sendi.png" alt="Ilustrasi sendi">
+          <h3>Sendi</h3>
+          <p>Tempat bertemunya tulang yang memungkinkan terjadinya gerakan.</p>
+        </article>
+
+        <article class="content-card">
+          <img class="feature-image peripheral-image" src="otot.png" alt="Ilustrasi otot">
+          <h3>Otot</h3>
+          <p>Berperan sebagai alat gerak aktif melalui kontraksi dan relaksasi.</p>
+        </article>
+
+        <article class="content-card">
+          <img class="feature-image peripheral-image" src="kerjasama.png" alt="Ilustrasi kerja sama sistem gerak">
+          <h3>Kerja sama sistem gerak</h3>
+          <p>Tulang, sendi, dan otot bekerja bersama menghasilkan gerakan.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sadar">
+      <h2>3. Gerak Sadar</h2>
+      <img class="feature-image peripheral-image" src="geraksadar.png" alt="Ilustrasi gerak sadar">
+      <p>Gerak sadar merupakan gerakan yang dilakukan atas kehendak kita dan melibatkan pengolahan informasi oleh otak. Contohnya mengangkat tangan atau berjalan.</p>
+    </section>
+
+    <section id="refleks">
+      <h2>4. Gerak Refleks</h2>
+       <img class="feature-image peripheral-image" src="gerakref.png" alt="Ilustrasi gerak refleks">
+      <p>Gerak refleks adalah respons otomatis dan cepat terhadap rangsangan. Contohnya menarik tangan ketika menyentuh benda yang terlalu panas.</p>
+    </section>
+
+    <section id="kelainan">
+      <h2>5. Kelainan pada Sistem Tulang</h2>
+      <img class="feature-image peripheral-image" src="kelainan.png" alt="Ilustrasi Kelainan pada sistem Tulang">
+      <p>1.Skoliosis adalah kelainan pada tulang belakang yang membuatnya melengkung ke samping secara tidak normal, biasanya membentuk huruf C atau S (sudut kelengkungan di atas 10 derajat).</p>
+      <p>2.Kifosis adalah kondisi kelengkungan berlebihan pada tulang belakang bagian atas (punggung) yang membuat postur tampak membungkuk, umumnya mencapai sudut 50 derajat atau lebih (normalnya sekitar 20–45 derajat) </p>
+      <p>3.Lordosis adalah kelainan tulang belakang yang menyebabkan tulang belakang bagian bawah (lumbar) menjadi terlalu melengkung ke dalam.</p>
+      <p>4.Flat back syndrome adalah kondisi postur tubuh di mana kurvatur normal tulang belakang yang seharusnya ada di daerah lumbar (bagian bawah punggung) berkurang atau datar.</p>
+    </section>
+
+    <section id="kuis">
+      <div class="quiz-header">
+        <h2 style="margin: 0;">Kuis Sistem Saraf dan Gerak</h2>
+        <span id="quiz-progress" class="quiz-progress">Soal 1 dari 10</span>
+      </div>
+      <div id="quiz-content"></div>
+    </section>
+  </main>
+
+  <footer>HUMAN BODY EXPLORER · MEDIA PEMBELAJARAN IPAS</footer>
+
+  <script>
+    const questions = [
+      {
+        question: "Bagian tubuh yang termasuk sistem saraf pusat adalah...",
+        options: ["Otot dan tulang", "Otak dan sumsum tulang belakang", "Sendi dan otot", "Saraf tepi dan otot"],
+        answer: 1
+      },
+      {
+        question: "Fungsi utama tulang adalah...",
+        options: ["Mengolah informasi", "Mengirim rangsangan", "Menopang tubuh", "Menghasilkan hormon"],
+        answer: 2
+      },
+      {
+        question: "Alat gerak aktif pada tubuh manusia adalah...",
+        options: ["Tulang", "Sendi", "Otot", "Kulit"],
+        answer: 2
+      },
+      {
+        question: "Tempat bertemunya dua tulang disebut...",
+        options: ["Otot", "Sendi", "Sumsum", "Saraf"],
+        answer: 1
+      },
+      {
+        question: "Mengangkat tangan atas kehendak sendiri merupakan contoh...",
+        options: ["Gerak refleks", "Gerak pasif", "Gerak sadar", "Gerak otomatis lambat"],
+        answer: 2
+      },
+      {
+        question: "Menarik tangan saat menyentuh benda panas adalah...",
+        options: ["Gerak sadar", "Gerak refleks", "Gerak berirama", "Gerak tertunda"],
+        answer: 1
+      },
+      {
+        question: "Sistem saraf tepi berfungsi untuk...",
+        options: ["Menghubungkan pusat saraf dengan seluruh tubuh", "Memproduksi tulang baru", "Menggerakkan sendi secara langsung", "Menopang organ tubuh"],
+        answer: 0
+      },
+      {
+        question: "Kelainan tulang belakang yang melengkung ke samping disebut...",
+        options: ["Lordosis", "Kifosis", "Skoliosis", "Flat back syndrome"],
+        answer: 2
+      },
+      {
+        question: "Kelainan dengan kelengkungan berlebihan pada punggung atas adalah...",
+        options: ["Skoliosis", "Kifosis", "Lordosis", "Flat foot"],
+        answer: 1
+      },
+      {
+        question: "Tulang, sendi, dan otot bekerja sama untuk...",
+        options: ["Mengolah makanan", "Menghasilkan gerakan", "Mengatur pernapasan", "Memproses rangsangan mata"],
+        answer: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizContent = document.getElementById("quiz-content");
+    const quizProgress = document.getElementById("quiz-progress");
+
+    function showQuestion() {
+      answered = false;
+      const item = questions[currentQuestion];
+      quizProgress.textContent = `Soal ${currentQuestion + 1} dari ${questions.length}`;
+
+      quizContent.innerHTML = `
+        <h3 class="quiz-question">${item.question}</h3>
+        <div class="quiz-options">
+          ${item.options.map((option, index) =>
+            `<button class="quiz-option" type="button" data-index="${index}">${String.fromCharCode(65 + index)}. ${option}</button>`
+          ).join("")}
+        </div>
+        <p id="quiz-feedback" class="quiz-feedback"></p>
+        <div class="quiz-actions">
+          <button id="next-question" class="quiz-button" type="button" disabled>Soal Berikutnya</button>
+        </div>
+      `;
+
+      document.querySelectorAll(".quiz-option").forEach(button => {
+        button.addEventListener("click", () => selectAnswer(button));
+      });
+
+      document.getElementById("next-question").addEventListener("click", nextQuestion);
+    }
+
+    function selectAnswer(selectedButton) {
+      if (answered) return;
+      answered = true;
+
+      const item = questions[currentQuestion];
+      const selectedIndex = Number(selectedButton.dataset.index);
+      const buttons = document.querySelectorAll(".quiz-option");
+      const feedback = document.getElementById("quiz-feedback");
+      const nextButton = document.getElementById("next-question");
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.answer) button.classList.add("correct");
+      });
+
+      if (selectedIndex === item.answer) {
+        score++;
+        feedback.textContent = "Jawaban benar!";
+      } else {
+        selectedButton.classList.add("wrong");
+        feedback.textContent = "Jawaban kurang tepat.";
+      }
+
+      nextButton.disabled = false;
+      nextButton.textContent = currentQuestion === questions.length - 1 ? "Lihat Hasil" : "Soal Berikutnya";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizProgress.textContent = "Selesai";
+      let message = "Terus belajar dan coba lagi ya!";
+      if (score >= 8) message = "Hebat! Kamu menguasai materi dengan baik.";
+      else if (score >= 6) message = "Cukup baik! Sedikit lagi pasti lebih maksimal.";
+
+      quizContent.innerHTML = `
+        <div class="quiz-result">
+          <p>Nilai akhir kamu</p>
+          <div class="quiz-score">${score * 10}</div>
+          <p>${score} jawaban benar dari ${questions.length} soal.</p>
+          <p>${message}</p>
+          <div class="quiz-actions">
+            <button id="restart-quiz" class="quiz-button" type="button">Ulangi Kuis</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("restart-quiz").addEventListener("click", restartQuiz);
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
