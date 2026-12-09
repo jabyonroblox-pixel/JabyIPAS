@@ -174,6 +174,20 @@
       padding: 10px;
     }
 
+    .movement-images {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .movement-images .peripheral-image {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
     .illustration {
       min-height: 150px;
       margin: 12px 0;
@@ -432,18 +446,20 @@
     </section>
 
     <section id="sadar">
-    
       <h2>3. Gerak Sadar</h2>
-      <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 093203.png" alt="Ilustrasi gerak sadar">
-       <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 095501.png"
+      <div class="movement-images">
+        <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 093203.png" alt="Ilustrasi gerak sadar pertama">
+        <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 095501.png" alt="Ilustrasi gerak sadar kedua">
+      </div>
       <p>Gerak sadar merupakan gerakan yang dilakukan atas kehendak kita dan melibatkan pengolahan informasi oleh otak. Contohnya mengangkat tangan atau berjalan.</p>
-     
     </section>
 
     <section id="refleks">
       <h2>4. Gerak Refleks</h2>
-       <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 093225.png" alt="Ilustrasi gerak refleks">
-       <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 100010.png"
+      <div class="movement-images">
+        <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 093225.png" alt="Ilustrasi gerak refleks pertama">
+        <img class="feature-image peripheral-image" src="Screenshot 2026-12-09 100010.png" alt="Ilustrasi gerak refleks kedua">
+      </div>
       <p>Gerak refleks adalah respons otomatis dan cepat terhadap rangsangan. Contohnya menarik tangan ketika menyentuh benda yang terlalu panas.</p>
     </section>
 
